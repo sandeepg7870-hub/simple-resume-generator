@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Resume Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LEFT SIDE: Editor Pane -->
+    <div class="editor-pane">
+        <div class="controls-header">
+            <button class="btn-print" onclick="window.print()">🖨️ Print / Download PDF</button>
+        </div>
+
+        <div class="form-section">
+            <h3>Contact Information</h3>
+            <div class="form-group">
+                <label>Photo (Passport Size)</label>
+                <input type="file" id="in-photo" accept="image/*" onchange="handleImage(event)">
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="in-name" placeholder="John Doe">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Village</label>
+                    <input type="text" id="in-vill" placeholder="Your Village">
+                </div>
+                <div class="form-group">
+                    <label>Post Office</label>
+                    <input type="text" id="in-po" placeholder="Your P.O.">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Police Station</label>
+                    <input type="text" id="in-ps" placeholder="Your P.S.">
+                </div>
+                <div class="form-group">
+                    <label>District</label>
+                    <input type="text" id="in-dist" placeholder="Your District">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>State</label>
+                    <input type="text" id="in-state" placeholder="Your State">
+                </div>
+                <div class="form-group">
+                    <label>Pin Code</label>
+                    <input type="text" id="in-pin" placeholder="123456">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Contact No</label>
+                    <input type="text" id="in-contact" placeholder="+91 xxxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>E-Mail ID</label>
+                    <input type="email" id="in-email" placeholder="email@example.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Aadhaar No</label>
+                <input type="text" id="in-aadhaar" placeholder="xxxx xxxx xxxx">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Personal Details</h3>
+            <div class="form-group">
+                <label>Father's Name</label>
+                <input type="text" id="in-father" placeholder="Father's Name">
+            </div>
+            <div class="form-group">
+                <label>Mother's Name</label>
+                <input type="text" id="in-mother" placeholder="Mother's Name">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="text" id="in-dob" placeholder="DD-MM-YYYY">
+                </div>
+                <div class="form-group">
+                    <label>Sex</label>
+                    <select id="in-sex">
+                        <option value="">Select...</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nationality</label>
+                    <input type="text" id="in-nationality" placeholder="Indian" value="Indian">
+                </div>
+                <div class="form-group">
+                    <label>Religion</label>
+                    <input type="text" id="in-religion" placeholder="Religion">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Caste</label>
+                    <input type="text" id="in-caste" placeholder="General/OBC/SC/ST">
+                </div>
+                <div class="form-group">
+                    <label>Marital Status</label>
+                    <select id="in-marital">
+                        <option value="">Select...</option>
+                        <option value="Unmarried">Unmarried</option>
+                        <option value="Married">Married</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Language Known</label>
+                <input type="text" id="in-lang" placeholder="English, Hindi, etc.">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Academic Qualifications</h3>
+            <table class="input-table">
+                <thead>
+                    <tr>
+                        <th style="width: 20%">Qualification</th>
+                        <th style="width: 15%">Year</th>
+                        <th style="width: 20%">BOARD</th>
+                        <th style="width: 12%">Total</th>
+                        <th style="width: 13%">Obtained</th>
+                        <th style="width: 12%">%</th>
+                        <th style="width: 8%"></th>
+                    </tr>
+                </thead>
+                <tbody id="input-acad-body">
+                    <tr id="in-row-1">
+                        <td><input type="text" id="in-qual1" placeholder="Matriculation"></td>
+                        <td><input type="text" id="in-year1" placeholder="2018"></td>
+                        <td><input type="text" id="in-board1" placeholder="JAC"></td>
+                        <td><input type="text" id="in-total1" placeholder="500"></td>
+                        <td><input type="text" id="in-obt1" placeholder="400"></td>
+                        <td><input type="text" id="in-perc1" placeholder="80%"></td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+            </table>
+            <button type="button" id="add-row-btn" style="margin-top: 15px; padding: 8px 15px; cursor: pointer; border: 1px solid #ccc; background: #e9ecef; border-radius: 4px; font-weight: bold; font-size: 13px;" onclick="addRow()">+ Add Row</button>
+        </div>
+
+        <div class="form-section">
+            <h3>Professional Qualification</h3>
+            <div class="form-group">
+                <label>Detail</label>
+                <input type="text" id="in-prof" placeholder="Basic Computer Knowledge...">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Declaration Details</h3>
+            <div class="form-group">
+                <label>Place</label>
+                <input type="text" id="in-place" placeholder="City Name">
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="text" id="in-date" placeholder="DD-MM-YYYY (or leave blank to handwrite)">
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE: Preview Pane -->
+    <div class="preview-pane">
+        <div class="a4-wrapper">
+            <div class="resume-border-box">
+            
+            <div class="color-bar main-title">RESUME</div>
+            
+            <div class="top-section-container">
+                <div class="photo-container">
+                    <img id="preview-img" alt="Passport Photo">
+                    <div class="photo-placeholder" id="photo-placeholder">Passport<br>Photo</div>
+                </div>
+
+                <div class="top-section data-grid">
+                    <div class="data-label">Name</div><div class="data-colon">:</div><div class="data-value" id="out-name"></div>
+                    
+                    <div style="grid-column: 1 / -1; margin-top: 5px; margin-bottom: 5px; display: flex; flex-direction: column; gap: 5px;">
+                        <div class="combined-row">
+                            <div class="data-label combined-label">Village</div>
+                            <div class="data-colon combined-colon">:</div>
+                            <div class="combined-val1" id="out-vill"></div>
+
+                            <div class="data-label combined-label2">Post Office</div>
+                            <div class="data-colon combined-colon2">:</div>
+                            <div class="combined-val2" id="out-po"></div>
+                        </div>
+
+                        <div class="combined-row">
+                            <div class="data-label combined-label">Police Station</div>
+                            <div class="data-colon combined-colon">:</div>
+                            <div class="combined-val1" id="out-ps"></div>
+
+                            <div class="data-label combined-label2">District</div>
+                            <div class="data-colon combined-colon2">:</div>
+                            <div class="combined-val2" id="out-dist"></div>
+                        </div>
+
+                        <div class="combined-row">
+                            <div class="data-label combined-label">STATE</div>
+                            <div class="data-colon combined-colon">:</div>
+                            <div class="combined-val1" id="out-state"></div>
+
+                            <div class="data-label combined-label2">Pin</div>
+                            <div class="data-colon combined-colon2">:</div>
+                            <div class="combined-val2" id="out-pin"></div>
+                        </div>
+                    </div>
+                    <div class="data-label">Contact No</div><div class="data-colon">:</div><div class="data-value" id="out-contact"></div>
+                    <div class="data-label">E-Mail ID</div><div class="data-colon">:</div><div class="data-value" style="text-transform: none;" id="out-email"></div>
+                    <div class="data-label">Aadhaar No</div><div class="data-colon">:</div><div class="data-value" id="out-aadhaar"></div>
+                </div>
+            </div>
+
+            <div class="color-bar section-title">➢ Personal Details :-</div>
+            
+            <div class="data-grid" style="margin-bottom: 5px;">
+                <div class="data-label">Father's Name</div><div class="data-colon">:</div><div class="data-value" id="out-father"></div>
+                <div class="data-label">Mother's Name</div><div class="data-colon">:</div><div class="data-value" id="out-mother"></div>
+                <div class="data-label">Date of birth</div><div class="data-colon">:</div><div class="data-value" id="out-dob"></div>
+                <div class="data-label">Sex</div><div class="data-colon">:</div><div class="data-value" id="out-sex"></div>
+                <div class="data-label">Nationality</div><div class="data-colon">:</div><div class="data-value" id="out-nationality"></div>
+                <div class="data-label">Religion</div><div class="data-colon">:</div><div class="data-value" id="out-religion"></div>
+                <div class="data-label">Caste</div><div class="data-colon">:</div><div class="data-value" id="out-caste"></div>
+                <div class="data-label">Marital Status</div><div class="data-colon">:</div><div class="data-value" id="out-marital"></div>
+                <div class="data-label">Language Known</div><div class="data-colon">:</div><div class="data-value" id="out-lang"></div>
+            </div>
+
+            <div class="color-bar section-title">➢ Academic Qualifications :-</div>
+
+            <table class="acad-table">
+                <thead>
+                    <tr>
+                        <th>Qualification</th>
+                        <th>Year of Passing</th>
+                        <th>BOARD</th>
+                        <th>Total Marks</th>
+                        <th>Marks Obtained</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody id="out-acad-body">
+                    <tr>
+                        <td id="out-qual1"></td>
+                        <td id="out-year1"></td>
+                        <td id="out-board1"></td>
+                        <td id="out-total1"></td>
+                        <td id="out-obt1"></td>
+                        <td id="out-perc1"></td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <div class="prof-text">
+                ➢ Professional Qualification : <span id="out-prof"></span>
+            </div>
+
+            <div>
+                <div class="color-bar section-title">➢ Declaration :-</div>
+
+                <div class="declaration-text">
+                    I hereby declare that all the details furnished above are true and correct to the best of my knowledge and belief.
+                </div>
+
+                <div class="footer-section">
+                    <div class="footer-left">
+                        <div><span>Date</span> : <span id="out-date" style="font-weight: normal;"></span></div>
+                        <div><span>Place</span> : <span id="out-place" style="font-weight: normal; text-transform: none;"></span></div>
+                    </div>
+                    <div class="footer-right">
+                        Signature
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Live Preview Script -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+/* CSS Reset & Variables */
+:root {
+    --primary-blue: #6ba4d9;
+    --bg-gray: #525659;
+    --page-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-gray);
+    padding: 20px 10px;
+}
+
+/* Form Only Layout */
+.editor-pane {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #f4f6f8;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.preview-pane {
+    display: none;
+}
+
+/* Form Controls */
+.controls-header {
+    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    background: #f4f6f8;
+    padding-bottom: 10px;
+    z-index: 10;
+    border-bottom: 1px solid #ddd;
+}
+
+.btn-print {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-print:hover {
+    background-color: #45a049;
+}
+
+.form-section {
+    margin-bottom: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    overflow-x: auto; /* Allow form tables to scroll on small mobile screens */
+}
+
+.form-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--primary-blue);
+    padding-bottom: 5px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.form-row > div {
+    flex: 1;
+    min-width: 250px;
+}
+
+@media (max-width: 600px) {
+    .editor-pane {
+        padding: 15px;
+    }
+}
+
+/* Input Table for Academic Details */
+table.input-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+table.input-table th {
+    text-align: left;
+    font-size: 12px;
+    padding-bottom: 5px;
+    color: #555;
+}
+table.input-table td {
+    padding: 2px;
+}
+table.input-table input {
+    width: 100%;
+    padding: 8px;
+    font-size: 12px;
+}
+
+/* ----------------------------------------------------
+   A4 Paper Styling
+   ---------------------------------------------------- */
+.a4-wrapper {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--page-bg);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    padding: 6.35mm;
+    position: relative;
+    color: #000;
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+}
+
+.resume-border-box {
+    border: 2px solid black;
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    padding: 5mm;
+}
+
+/* Resume Specific Styling */
+.color-bar {
+    background-color: var(--primary-blue);
+    color: black;
+    font-weight: bold;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 22px;
+    padding: 8px 0;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 16px;
+    padding: 4px 12px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+/* Relative container for Top Section so photo can be absolute to it */
+.top-section-container {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.top-section {
+    width: calc(100% - 4.5cm); /* Leave room for photo */
+}
+
+.photo-container {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 3.5cm;
+    height: 4.5cm;
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.photo-placeholder {
+    font-size: 11px;
+    color: #999;
+    text-align: center;
+    padding: 5px;
+}
+
+/* Data Grids for alignment */
+.data-grid {
+    display: grid;
+    grid-template-columns: 140px 15px 1fr;
+    row-gap: 5px;
+}
+
+.data-label {
+    font-weight: normal;
+}
+
+.data-colon {
+    text-align: left;
+}
+
+.data-value {
+    font-weight: bold;
+    text-transform: none;
+}
+
+/* Combined row for Village & Post Office */
+.combined-row {
+    display: flex;
+    align-items: center;
+}
+.combined-label { width: 140px; }
+.combined-colon { width: 15px; text-align: left; }
+.combined-val1 { flex: 1; font-weight: bold; text-transform: none; }
+.combined-label2 { width: 100px; padding-left: 10px; }
+.combined-colon2 { width: 15px; text-align: left; }
+.combined-val2 { flex: 1; font-weight: bold; text-transform: none; }
+
+/* Academic Table */
+.acad-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid black;
+    margin-bottom: 20px;
+}
+
+.acad-table th, .acad-table td {
+    border: 1px solid black;
+    padding: 3px 6px;
+    text-align: center;
+}
+
+.acad-table th {
+    font-weight: bold;
+}
+
+.acad-table td {
+    font-weight: bold;
+    text-transform: none;
+    height: 28px; /* To prevent collapse when empty */
+}
+
+/* Professional Qual */
+.prof-text {
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+.prof-text span {
+    text-transform: none;
+}
+
+/* Declaration Section */
+.declaration-text {
+    text-align: justify;
+    margin-bottom: 36px;
+    line-height: 1.6;
+    padding-left: 5px;
+}
+
+.footer-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 45px;
+    padding-left: 5px;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-weight: bold;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    font-weight: bold;
+}
+
+/* ----------------------------------------------------
+   Print Media Query
+   ---------------------------------------------------- */
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    @page {
+        size: A4;
+        margin: 0;
+    }
+    html, body {
+        background: none;
+        margin: 0;
+        padding: 0;
+        display: block;
+        height: 100%;
+    }
+    .editor-pane {
+        display: none !important;
+    }
+    .preview-pane {
+        width: 100%;
+        background: none;
+        padding: 0;
+        display: block !important;
+        overflow: visible;
+    }
+    .a4-wrapper {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        width: 210mm;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        overflow: hidden !important;
+        /* Standard browser margins are 0, so we use the padding in a4-wrapper */
+        padding: 6.35mm !important; 
+        page-break-before: avoid !important;
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+    }
+}
